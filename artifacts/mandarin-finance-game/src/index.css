@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@variant landscape {
+  @media (orientation: landscape) {
+    @slot;
+  }
+}
+
+@variant short {
+  @media (max-height: 600px) {
+    @slot;
+  }
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-gold: hsl(var(--gold));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* ── Airly triadic palette ───────────────────────────────────────────────
+     Dark Navy    #243040  →  hsl(211 28% 20%)   map / app background
+     Slate Blue   #607080  →  hsl(210 14% 44%)   dashboard glass panels
+     Lime         #CEFF00  →  hsl( 72 100% 50%)  accent — data only, never bg
+     Off-White    #F0F2F4  →  hsl(210 11% 95%)   detail / info cards
+     Medium Grey  #8A9AAA  →  hsl(210 16% 60%)   muted / secondary text
+     Primary txt  #1A1A1A  →  hsl(  0  0% 10%)   dark text on light surfaces
+     Amber        #F5A623  →  hsl( 38 91% 55%)   chart / gold accent
+  ─────────────────────────────────────────────────────────────────────── */
+
+  /* Dark Navy (#243040) — map view background */
+  --background: 211 28% 20%;
+  /* On white/light cards foreground is near-black */
+  --foreground: 0 0% 10%;
+
+  /* Cards use off-white #F0F2F4 — detail view */
+  --card: 210 11% 95%;
+  --card-foreground: 0 0% 10%;
+  --card-border: 208 16% 85%;
+
+  --border: 208 18% 30%;
+  --input: 208 16% 27%;
+  --ring: 72 100% 50%;
+
+  /* Primary: electric lime #CEFF00 — data / status / key metrics only */
+  --primary: 72 100% 50%;
+  --primary-foreground: 0 0% 8%;
+
+  /* Secondary: slate blue-grey #607080 — dashboard panels */
+  --secondary: 210 14% 44%;
+  --secondary-foreground: 0 0% 97%;
+
+  /* Muted surface = dark navy step up */
+  --muted: 209 20% 26%;
+  --muted-foreground: 210 16% 60%;
+
+  /* Accent = same lime */
+  --accent: 72 100% 50%;
+  --accent-foreground: 0 0% 8%;
+
+  --destructive: 0 72% 52%;
+  --destructive-foreground: 0 0% 100%;
+
+  --popover: 211 24% 25%;
+  --popover-foreground: 210 9% 92%;
+  --popover-border: 208 18% 32%;
+
+  /* Gold — amber #F5A623 */
+  --gold: 38 91% 55%;
+
+  --sidebar: 211 28% 20%;
+  --sidebar-foreground: 210 9% 92%;
+  --sidebar-border: 208 18% 30%;
+  --sidebar-primary: 72 100% 50%;
+  --sidebar-primary-foreground: 0 0% 8%;
+  --sidebar-accent: 209 20% 26%;
+  --sidebar-accent-foreground: 210 9% 92%;
+  --sidebar-ring: 72 100% 50%;
+
+  --radius: 1rem;
+
+  --app-font-sans: 'Manrope', sans-serif;
+  --app-font-serif: 'Manrope', sans-serif;
+  --app-font-mono: 'ui-monospace', 'SF Mono', monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+    background: #101822;
+  }
+  body {
+    @apply font-sans antialiased text-foreground;
+    background: transparent;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+}
+
+/* ── Glass pill — frosted glass morphism for filter chips & inputs ──────── */
+.glass-pill {
+  /* Diagonal gradient: lighter-white top-left → near-transparent bottom-right */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.06) 55%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  backdrop-filter: blur(12px) saturate(1.5);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  /* Hairline white border at 40% opacity */
+  border: 1px solid rgba(255, 255, 255, 0.40);
+  /* Inset white highlight on top edge — no hard drop shadow */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 2px 8px rgba(30, 45, 61, 0.10),
+    0 1px 2px rgba(30, 45, 61, 0.06);
+  color: rgba(255, 255, 255, 0.80);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.glass-pill:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.10) 55%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ── Solid lime CTA — forced lime pill, overrides any cascade ──────────── */
+.cta-lime {
+  background: #CEFF00 !important;
+  color: #111820 !important;
+  border-radius: 50px !important;
+  border: none !important;
+  text-decoration: none !important;
+}
+.cta-lime:hover {
+  background: #d4ff1a !important;
+  opacity: 1 !important;
+}
+
+/* ── Glass card — #607080 slate blue-grey frosted dashboard panel ───────── */
+.glass-card {
+  background-color: rgba(96, 112, 128, 0.24);   /* #607080 at 24% opacity */
+  background-image: linear-gradient(145deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.04) 100%);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 8px 36px rgba(36, 48, 64, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* Override tokens so text-* resolve to light on dark glass surface */
+  --card-foreground: 0 0% 94%;
+  --foreground: 0 0% 94%;
+  --muted-foreground: 210 14% 70%;
+  --border: 208 14% 46%;
+}
+
+/* ── Topo card — off-white detail view with topographic contour texture ─── */
+.topo-card {
+  background-color: hsl(var(--card));        /* #F0F2F4 off-white */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 200'%3E%3Cg opacity='0.07' fill='none' stroke='%23243040' stroke-width='1.3'%3E%3Cellipse cx='230' cy='100' rx='45' ry='28'/%3E%3Cellipse cx='230' cy='100' rx='76' ry='49'/%3E%3Cellipse cx='230' cy='100' rx='107' ry='70'/%3E%3Cellipse cx='230' cy='100' rx='138' ry='91'/%3E%3Cellipse cx='230' cy='100' rx='169' ry='112'/%3E%3Cellipse cx='230' cy='100' rx='200' ry='133'/%3E%3Cellipse cx='230' cy='100' rx='231' ry='154'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right -8px center;
+  background-size: 300px auto;
+  border: 1px solid rgba(36, 48, 64, 0.09);
+  box-shadow: 0 4px 20px rgba(36, 48, 64, 0.14), 0 1px 4px rgba(36, 48, 64, 0.08);
+  color: hsl(var(--card-foreground));
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.topo-card:hover {
+  box-shadow: 0 6px 28px rgba(36, 48, 64, 0.20), 0 2px 6px rgba(36, 48, 64, 0.10);
+}
+
+@layer utilities {
+  @keyframes typing-scan {
+    0% { clip-path: inset(0 100% 0 0); }
+    100% { clip-path: inset(0 0 0 0); }
+  }
+  .animate-typing-scan {
+    animation: typing-scan 2s steps(40, end) forwards;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes lime-pulse {
+    0%   { box-shadow: 0 0 0 rgba(200,241,53,0);    border-color: rgba(200,241,53,0); }
+    50%  { box-shadow: 0 0 50px rgba(200,241,53,0.4); border-color: rgba(200,241,53,0.6); }
+    100% { box-shadow: 0 0 0 rgba(200,241,53,0);    border-color: rgba(200,241,53,0); }
+  }
+  .animate-lime-pulse {
+    animation: lime-pulse 600ms ease-in-out forwards;
+  }
+
+  /* Card shadows optimised for dark background */
+  .card-shadow {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.35), 0 1px 3px rgba(0,0,0,0.25);
+  }
+  .card-shadow-md {
+    box-shadow: 0 6px 28px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3);
+  }
+}
